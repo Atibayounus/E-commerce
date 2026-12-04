@@ -1,3 +1,4 @@
+
 import java.util.Scanner;   // input only, not a data structure
 
 public class Main {
@@ -17,14 +18,25 @@ public class Main {
 
         while (true) {
             System.out.println("\n===== E-COMMERCE SYSTEM =====");
-            System.out.println("1. Product Store\n2. Shopping Cart\n3. Checkout & Orders\n0. Exit");
+            System.out.println("1. Product Store");
+            System.out.println("2. Shopping Cart");
+            System.out.println("3. Checkout & Orders");
+            System.out.println("0. Exit");
+
             int choice = readInt("Choice: ");
-            if (choice == 1) storeMenu();
-            else if (choice == 2) cartMenu();
-            else if (choice == 3) orderMenu();
-            else if (choice == 0) break;
-            else System.out.println("Invalid choice.");
+
+            if (choice == 1)
+                storeMenu();
+            else if (choice == 2)
+                cartMenu();
+            else if (choice == 3)
+                orderMenu();
+            else if (choice == 0)
+                break;
+            else
+                System.out.println("Invalid choice.");
         }
+
         billing.summary();
         queue.display();
     }
@@ -32,37 +44,57 @@ public class Main {
     static void storeMenu() {
         while (true) {
             System.out.println("\n--- Product Store ---");
-            System.out.println("1. Show all  2. Search  3. Add product  4. Update stock  5. Delete  0. Back");
+            System.out.println("1. Show all");
+            System.out.println("2. Search");
+            System.out.println("3. Add product");
+            System.out.println("4. Update stock");
+            System.out.println("5. Delete");
+            System.out.println("0. Back");
+
             switch (readInt("Choice: ")) {
-                case 1: store.display(); break;
+                case 1:
+                    store.display();
+                    break;
+
                 case 2: {
                     Product p = store.search(readInt("Product ID: "));
                     System.out.println(p == null ? "Product not found." : p.toString());
                     break;
                 }
+
                 case 3: {
                     int id = readPositive("Product ID: ");
+
                     if (store.search(id) != null) {
                         System.out.println("This ID already exists.");
                         break;
                     }
+
                     String name = readText("Name: ");
                     double price = readPrice("Price: ");
+
                     store.insert(id, name, price, readNonNegative("Stock: "));
                     System.out.println("Product added.");
                     break;
                 }
+
                 case 4: {
                     int id = readInt("Product ID: ");
                     boolean ok = store.updateStock(id, readNonNegative("New stock: "));
+
                     System.out.println(ok ? "Stock updated." : "Product not found.");
                     break;
                 }
+
                 case 5:
                     System.out.println(store.delete(readInt("Product ID: ")) ? "Deleted." : "Product not found.");
                     break;
-                case 0: return;
-                default: System.out.println("Invalid choice.");
+
+                case 0:
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
             }
         }
     }
@@ -70,39 +102,71 @@ public class Main {
     static void cartMenu() {
         while (true) {
             System.out.println("\n--- Shopping Cart ---");
-            System.out.println("1. Add item  2. View  3. View reverse  4. Next  5. Previous");
-            System.out.println("6. Remove item  7. Undo remove  0. Back");
+            System.out.println("1. Add item");
+            System.out.println("2. View");
+            System.out.println("3. View reverse");
+            System.out.println("4. Next");
+            System.out.println("5. Previous");
+            System.out.println("6. Remove item");
+            System.out.println("7. Undo remove");
+            System.out.println("0. Back");
+
             switch (readInt("Choice: ")) {
-                case 1: addToCart(); break;
-                case 2: cart.display(); break;
-                case 3: cart.displayReverse(); break;
-                case 4: cart.moveNext(); break;
-                case 5: cart.movePrevious(); break;
+                case 1:
+                    addToCart();
+                    break;
+
+                case 2:
+                    cart.display();
+                    break;
+
+                case 3:
+                    cart.displayReverse();
+                    break;
+
+                case 4:
+                    cart.moveNext();
+                    break;
+
+                case 5:
+                    cart.movePrevious();
+                    break;
+
                 case 6:
                     System.out.println(cart.remove(readInt("Product ID: ")) ? "Removed." : "Item not in cart.");
                     break;
+
                 case 7:
                     System.out.println(cart.undoRemove() ? "Item restored." : "Nothing to restore.");
                     break;
-                case 0: return;
-                default: System.out.println("Invalid choice.");
+
+                case 0:
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
             }
         }
     }
 
     static void addToCart() {
         store.display();
+
         Product p = store.search(readInt("Product ID: "));
+
         if (p == null) {
             System.out.println("Product not found.");
             return;
         }
+
         int qty = readPositive("Quantity: ");
         int available = p.stock - cart.quantityOf(p.id);
+
         if (qty > available) {
             System.out.println("Not enough stock. You can add up to " + Math.max(available, 0));
             return;
         }
+
         cart.add(p.id, p.name, p.price, qty);
         System.out.println("Added to cart.");
     }
@@ -110,22 +174,48 @@ public class Main {
     static void orderMenu() {
         while (true) {
             System.out.println("\n--- Checkout & Orders ---");
-            System.out.println("1. Place order  2. Pending orders  3. Process next  4. Process all");
-            System.out.println("5. Cancel order  6. Summary  0. Back");
+            System.out.println("1. Place order");
+            System.out.println("2. Pending orders");
+            System.out.println("3. Process next");
+            System.out.println("4. Process all");
+            System.out.println("5. Cancel order");
+            System.out.println("6. Summary");
+            System.out.println("0. Back");
+
             switch (readInt("Choice: ")) {
-                case 1: placeOrder(); break;
-                case 2: queue.display(); break;
-                case 3: billing.process(queue.dequeue(), store); break;
-                case 4:
-                    if (queue.isEmpty()) System.out.println("No pending orders.");
-                    while (!queue.isEmpty()) billing.process(queue.dequeue(), store);
+                case 1:
+                    placeOrder();
                     break;
+
+                case 2:
+                    queue.display();
+                    break;
+
+                case 3:
+                    billing.process(queue.dequeue(), store);
+                    break;
+
+                case 4:
+                    if (queue.isEmpty())
+                        System.out.println("No pending orders.");
+
+                    while (!queue.isEmpty())
+                        billing.process(queue.dequeue(), store);
+                    break;
+
                 case 5:
                     System.out.println(queue.cancel(readInt("Order ID: ")) ? "Cancelled." : "Order not found.");
                     break;
-                case 6: billing.summary(); break;
-                case 0: return;
-                default: System.out.println("Invalid choice.");
+
+                case 6:
+                    billing.summary();
+                    break;
+
+                case 0:
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
             }
         }
     }
@@ -135,21 +225,32 @@ public class Main {
             System.out.println("Cart is empty. Add items first.");
             return;
         }
+
         String name = readText("Customer name: ");
         int type = readInt("1. Express/Prime  2. Standard: ");
-        while (type != 1 && type != 2) type = readInt("Enter 1 or 2: ");
+
+        while (type != 1 && type != 2)
+            type = readInt("Enter 1 or 2: ");
+
         Order order = new Order(nextOrderId++, name, type == 1, cart.checkout());
+
         queue.enqueue(order);
         System.out.println("Placed: " + order);
     }
 
     // ---------- input helpers ----------
+
     static String readText(String message) {
         while (true) {
             System.out.print(message);
-            if (!in.hasNextLine()) System.exit(0);
+
+            if (!in.hasNextLine())
+                System.exit(0);
+
             String text = in.nextLine().trim();
-            if (!text.isEmpty()) return text;
+
+            if (!text.isEmpty())
+                return text;
         }
     }
 
@@ -165,13 +266,19 @@ public class Main {
 
     static int readPositive(String message) {
         int n = readInt(message);
-        while (n <= 0) n = readInt("Must be greater than 0. " + message);
+
+        while (n <= 0)
+            n = readInt("Must be greater than 0. " + message);
+
         return n;
     }
 
     static int readNonNegative(String message) {
         int n = readInt(message);
-        while (n < 0) n = readInt("Cannot be negative. " + message);
+
+        while (n < 0)
+            n = readInt("Cannot be negative. " + message);
+
         return n;
     }
 
@@ -179,10 +286,14 @@ public class Main {
         while (true) {
             try {
                 double d = Double.parseDouble(readText(message));
-                if (d > 0 && !Double.isInfinite(d)) return d;
+
+                if (d > 0 && !Double.isInfinite(d))
+                    return d;
+
             } catch (NumberFormatException e) {
                 // ask again below
             }
+
             System.out.println("Enter a valid price.");
         }
     }
