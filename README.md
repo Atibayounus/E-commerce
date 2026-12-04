@@ -1,4 +1,14 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,100:2c5364&height=260&section=header&text=E-Commerce%20System&fontSize=60&fontColor=ffffff&desc=Order%20%26%20Shopping%20Cart%20Management%20in%20Java&descAlignY=75&descSize=20&animation=fadeIn" width="100%"/>
+
 # E-Commerce Order & Shopping Cart Management System
+
+A menu-driven Java console program that manages a product catalog, a shopping cart and checkout. All data structures are implemented from scratch.
+
+**Data Structures project, Group 09**
+
+</div># E-Commerce Order & Shopping Cart Management System
 
 A menu-driven Java console program that manages a product catalog, a shopping cart and checkout. All data structures are implemented from scratch.
 
